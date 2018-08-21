@@ -4,22 +4,25 @@ A jQuery plugin for three-tiers cascade select.
 一个用于三层级联选择的jQuery插件。
 
 ```
-Introduction
+# jquery.cascade
 
 
-Features
+##Introduction
+
+
+##Features
 Small, only weighs 2kb
 Insanely easy to use, it's just a component with a couple props
 Small and focus, only 580 bytes and exports a single function.
 Supporting all modern browsers and IE9+.
 - Light-weight, 1KB and that's all!
 
-Install
+##Install
 $ npm install --save vue-mugen-scroll
 CDN: https://unpkg.com/vue-mugen-scroll/dist/
 Demo: 
 
-Usage
+##Usage
 <template>
   <div id="app">
     <div class="list">your list of items</div>
@@ -49,6 +52,6 @@ Usage
 </script>
 
 
-API
+##API
 
 ```
