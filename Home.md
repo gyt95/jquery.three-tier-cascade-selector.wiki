@@ -1,57 +1,23 @@
-Welcome to the jquery.cascade wiki!
-
-A jQuery plugin for three-tiers cascade select.  
-一个用于三层级联选择的jQuery插件。
-
+Welcome to the jquery.cascade wiki!  
+  
+#### 小结
+1.如何将插件中的变量或方法返回出去（加回调函数）  
+2.如何用js修改hover样式（$().hover()方法)  
+3.如何防止事件委托触发多次（$().off().on()，先解绑事件再重新绑定）  
+  
+当需要在调用插件后进行链式调用jQuery API时，则需要将jQuery对象return出去  
 ```
-# jquery.cascade
-
-
-##Introduction
-
-
-##Features
-Small, only weighs 2kb
-Insanely easy to use, it's just a component with a couple props
-Small and focus, only 580 bytes and exports a single function.
-Supporting all modern browsers and IE9+.
-- Light-weight, 1KB and that's all!
-
-##Install
-$ npm install --save vue-mugen-scroll
-CDN: https://unpkg.com/vue-mugen-scroll/dist/
-Demo: 
-
-##Usage
-<template>
-  <div id="app">
-    <div class="list">your list of items</div>
-    <!-- add the component right after your list -->
-    <mugen-scroll :handler="fetchData" :should-handle="!loading">
-      loading...
-    </mugen-scroll>
-  </div>
-</template>
-
-<script>
-  import MugenScroll from 'vue-mugen-scroll'
-  export default {
-    data() {
-      // do not run handler when it's loading
-      return {loading: false}
-    },
-    methods: {
-      fetchData() {
-        this.loading = true
-        // ... the code you wanna run to fetch data
-        this.loading = false
-      }
-    },
-    components: {MugenScroll}
+$.fn.selector = function(opts){
+     return this.each(function(){
+          new Selector($(this), opts)
+     })
+}
+```
+不需要的话，则省略return this.each()，直接new即可  
+```
+$.fn.picker = function(opts){
+      new Selector($(this), opts)
+      // 想立即回调则在这里用 opts.callback(result)
+     // 想在某次操作后再回调，例如我在getFullAddress()里执行回调，则在该方法内调用
   }
-</script>
-
-
-##API
-
 ```
